@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="API key balance">
+  <rect x="4" y="12" width="56" height="40" rx="10" fill="#4D6BFE"/>
+  <rect x="12" y="22" width="16" height="6" rx="3" fill="#ffffff" fill-opacity="0.55"/>
+  <circle cx="44" cy="38" r="11" fill="#ffffff" fill-opacity="0.16"/>
+  <path d="M38 38h12M44 32v12" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

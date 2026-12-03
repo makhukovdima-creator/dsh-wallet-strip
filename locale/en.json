@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "API Key Balance",
+    "description": "Shows the money left on the DeepSeek API key in a strip below the chat composer."
+  }
+}

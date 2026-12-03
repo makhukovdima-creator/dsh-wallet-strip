@@ -1,0 +1,60 @@
+{
+  "name": "dsh-wallet-strip",
+  "version": "1.0.0",
+  "description": "Money left on your DeepSeek API key or account wallet, in a strip under the chat composer, with a daily spend ledger, peak/off-peak tariff awareness and an api_balance tool for the agent.",
+  "type": "module",
+  "license": "MIT",
+  "author": "makhukovdima-creator",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/makhukovdima-creator/dsh-wallet-strip.git"
+  },
+  "homepage": "https://github.com/makhukovdima-creator/dsh-wallet-strip#readme",
+  "bugs": {
+    "url": "https://github.com/makhukovdima-creator/dsh-wallet-strip/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek",
+    "deepseek-harness",
+    "balance",
+    "wallet",
+    "api-balance",
+    "cost-tracking",
+    "composer-dock",
+    "web-ui",
+    "cordis"
+  ],
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
