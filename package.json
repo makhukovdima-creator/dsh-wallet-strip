@@ -1,6 +1,6 @@
 {
   "name": "dsh-wallet-strip",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Money left on your DeepSeek API key or account wallet, in a strip under the chat composer, with a daily spend ledger, peak/off-peak tariff awareness and an api_balance tool for the agent.",
   "type": "module",
   "license": "MIT",
@@ -58,3 +58,4 @@
     }
   }
 }
+

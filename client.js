@@ -120,6 +120,26 @@ window.__ModuleLoader__.load({
       return date.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
     }
 
+    /**
+     * The switch time with the date, but only when it is not today.
+     * An off-peak stretch can run for days (Friday evening to Monday morning),
+     * and a bare "until 04:00" then keeps looking like a frozen clock.
+     */
+    function untilText(timestamp) {
+      const time = timeText(timestamp);
+      if (!time) return '';
+      const target = new Date(timestamp);
+      const now = new Date();
+      const sameDay =
+        target.getFullYear() === now.getFullYear() &&
+        target.getMonth() === now.getMonth() &&
+        target.getDate() === now.getDate();
+      if (sameDay) return time;
+      const day = String(target.getDate()).padStart(2, '0');
+      const month = String(target.getMonth() + 1).padStart(2, '0');
+      return time + ', ' + day + '.' + month;
+    }
+
     const CSS = [
       '.dsh-balance-wrap{position:relative;display:flex;justify-content:center;width:100%;}',
       '.dsh-balance{display:flex;align-items:center;justify-content:center;gap:8px;',
@@ -484,7 +504,7 @@ window.__ModuleLoader__.load({
                           },
                           (tariff.now && tariff.now.peak ? t('now-peak') : t('now-off')) +
                             (tariff.now && tariff.now.until
-                              ? ' · ' + t('until') + ' ' + timeText(tariff.now.until)
+                              ? ' · ' + t('until') + ' ' + untilText(tariff.now.until)
                               : ''),
                         ),
                       ),
